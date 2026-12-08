@@ -965,21 +965,21 @@ dialog.bio #biox:focus-visible {
   line-height: 1.2;
 }
 
-/* Dimensione del testo: ptNN = NN punti (es. pt18 = 18 punti) */
-.t .pt10-2 {
-  font-size: 1.417cqw;
+/* Dimensione del testo: ptNN = NN punti (es. pt18 = 18 punti); 1 punto = 1/7,2 cqw */
+.t .pt10 {
+  font-size: 1.389cqw;
 }
 
-.t .pt13-2 {
-  font-size: 1.833cqw;
+.t .pt13 {
+  font-size: 1.806cqw;
 }
 
-.t .pt15-2 {
-  font-size: 2.108cqw;
+.t .pt15 {
+  font-size: 2.083cqw;
 }
 
-.t .pt16-2 {
-  font-size: 2.25cqw;
+.t .pt16 {
+  font-size: 2.222cqw;
 }
 
 .t .pt17 {
@@ -987,51 +987,31 @@ dialog.bio #biox:focus-visible {
 }
 
 .t .pt18 {
-  font-size: 2.5cqw;
-}
-
-.t .pt18-2 {
-  font-size: 2.525cqw;
+  font-size: 2.500cqw;
 }
 
 .t .pt19 {
   font-size: 2.639cqw;
 }
 
-.t .pt19-1 {
-  font-size: 2.653cqw;
-}
-
-.t .pt19-2 {
-  font-size: 2.667cqw;
-}
-
 .t .pt20 {
   font-size: 2.778cqw;
 }
 
-.t .pt21-2 {
-  font-size: 2.944cqw;
-}
-
-.t .pt21-3 {
-  font-size: 2.962cqw;
+.t .pt21 {
+  font-size: 2.917cqw;
 }
 
 .t .pt22 {
   font-size: 3.056cqw;
 }
 
-.t .pt22-2 {
-  font-size: 3.083cqw;
-}
-
 .t .pt24 {
   font-size: 3.333cqw;
 }
 
-.t .pt25-2 {
-  font-size: 3.5cqw;
+.t .pt25 {
+  font-size: 3.472cqw;
 }
 
 .t .pt28 {
@@ -1147,6 +1127,212 @@ dialog.bio #biox:focus-visible {
 
 .t .col-viola {
   color: #901471;
+}
+
+/* ======================================================================
+   PANORAMICHE: RIQUADRI DISPOSTI IN AUTOMATICO
+   La posizione la calcola il JavaScript (layoutPans); qui solo l'aspetto.
+   ====================================================================== */
+
+.pan .pbx {
+  width: var(--pw,58%);
+}
+
+.pan .pbx > .t {
+  position: relative;
+  inset: auto;
+}
+
+/* spazio a destra per l'etichetta «in arrivo» */
+.pan .pbx[data-soon] > .t {
+  padding-right: 14cqw !important;
+}
+
+/* se i riquadri sono tanti, il testo si rimpicciolisce (--pk < 1) */
+.pan .pbx .pt18 {
+  font-size: calc(2.5cqw * var(--pk,1));
+}
+
+.pbx .sb {
+  position: absolute;
+  top: 50%;
+  right: 1.2cqw;
+  transform: translateY(-50%);
+  padding: .35cqw 1.1cqw;
+  border: .2cqw dashed #9a5a90;
+  border-radius: 99cqw;
+  background: rgba(255,255,255,.85);
+  color: #7a1a6e;
+  font: 500 1.5cqw/1.2 'DM Sans',sans-serif;
+  white-space: nowrap;
+}
+
+/* ======================================================================
+   APPROFONDIMENTI SCRITTI CON L'EDITOR (contenuti/*.json)
+   Stesso aspetto degli altri, ma gli elementi si dispongono da soli, uno sotto
+   l'altro. --acc è il colore d'accento del tema scelto.
+   ====================================================================== */
+
+.vblk.flow.open {
+  height: auto;
+}
+
+.vblk.flow .vs {
+  aspect-ratio: auto;
+  margin-top: 0;
+  padding: 3cqw 5cqw;
+  box-sizing: border-box;
+}
+
+.fe {
+  margin: 0 0 2.2cqw;
+  color: #000;
+  font-size: 2.5cqw;
+  line-height: 1.25;
+}
+
+.fe p {
+  margin: 0 0 1.2cqw;
+}
+
+.fe p:last-child,
+.fe ul:last-child {
+  margin-bottom: 0;
+}
+
+.fe ul {
+  margin: 0 0 1.2cqw;
+  padding-left: 4cqw;
+}
+
+.fe mark {
+  background: none;
+  color: var(--acc);
+  font-weight: 700;
+}
+
+.nv-titolo {
+  text-align: center;
+}
+
+.nv-titolo > span {
+  display: inline-block;
+  padding: 1.2cqw 3cqw;
+  border: .312cqw solid var(--acc);
+  background: #fff;
+  font-size: 2.64cqw;
+}
+
+.nv-box {
+  padding: 1.5cqw 2cqw;
+  border: .312cqw solid var(--acc);
+  background: #fff;
+}
+
+.nv-formula {
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 2.9cqw;
+  text-align: center;
+}
+
+.nv-formula .katex-display {
+  margin: 0;
+}
+
+figure.nv-img {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+figure.nv-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure.nv-img.bordo img {
+  box-sizing: border-box;
+  border: .312cqw solid var(--acc);
+}
+
+figure.nv-img figcaption {
+  margin-top: .8cqw;
+  color: #202122;
+  font-size: 2cqw;
+}
+
+.nv-mat {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+}
+
+.nv-mat.destra {
+  flex-direction: row-reverse;
+}
+
+.nv-foto {
+  flex: none;
+  width: 22cqw;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: .312cqw solid var(--acc);
+  border-radius: 50%;
+  background-color: #fff;
+  background-repeat: no-repeat;
+}
+
+.ph.nv-foto:hover,
+.ph.nv-foto:focus-visible {
+  filter: brightness(1.08) drop-shadow(0 0 .4cqw rgba(176,24,143,.55));
+  outline: none;
+}
+
+.nv-mtxt {
+  flex: 1;
+  min-width: 0;
+}
+
+.nv-grigio {
+  color: #202122;
+}
+
+/* il testo del matematico si stacca dalle righe con nome e date */
+.nv-mtxt > div {
+  margin-top: 2.4cqw;
+}
+
+/* ======================================================================
+   INDICE: VOCE «AREA PERSONALE» IN FONDO
+   ====================================================================== */
+
+#tocfoot {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(176,24,143,.25);
+}
+
+#areabtn {
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  opacity: .75;
+  cursor: pointer;
+}
+
+#areabtn:hover,
+#areabtn:focus-visible {
+  background: rgba(176,24,143,.14);
+  opacity: 1;
+  outline: none;
 }
 
 /* ======================================================================
@@ -1374,7 +1560,7 @@ body {
       <!-- testo: Mappa -->
       <div class="e" style="left:0.000%;top:4.452%;width:12.018%;height:12.820%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt10-2"><span class="col-rosa">Mappa</span></p>
+          <p class="pt10"><span class="col-rosa">Mappa</span></p>
         </div>
       </div>
       <!-- zona cliccabile della mappa: Fondamenti -->
@@ -1648,7 +1834,7 @@ body {
       <!-- testo: Fond. -->
       <div class="e" style="left:2.151%;top:18.061%;width:12.861%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt22-2"><span class="col-rosa">Fond.</span></p>
+          <p class="pt22"><span class="col-rosa">Fond.</span></p>
         </div>
       </div>
       <!-- casetta: torna alla mappa -->
@@ -1674,11 +1860,11 @@ body {
     </section>
 
     <!-- ===== SLIDE 5 · Fond. ===== -->
-    <section class="slide" id="s5" aria-label="Fond." inert>
+    <section class="slide pan" id="s5" aria-label="Fond." inert>
       <!-- testo: Fond. -->
       <div class="e" style="left:2.151%;top:18.061%;width:12.861%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt22-2"><span class="col-rosa">Fond.</span></p>
+          <p class="pt22"><span class="col-rosa">Fond.</span></p>
         </div>
       </div>
       <div
@@ -1690,37 +1876,21 @@ body {
           background:rgba(255,255,255,0.522);"></div>
       <!-- testo: Il problema dei fondamenti e i barbieri pelati -->
       <div
-        class="e bx"
-        style="left:3.697%;
-          top:7.807%;
-          width:55.604%;
-          height:21.388%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="0"
+        style="background:#FFFFFF;
           border:0.312cqw solid #C300A1;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Il problema dei fondamenti e i barbieri pelati</span></p>
         </div>
       </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:43.864%;top:16.531%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
       <!-- testo: Teorema di incompletezza -->
       <div
-        class="e bx"
-        style="left:4.475%;
-          top:54.356%;
-          width:55.604%;
-          height:21.388%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="1"
+        style="background:#FFFFFF;
           border:0.312cqw solid #C300A1;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Teorema di incompletezza</span></p>
         </div>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:44.642%;top:63.080%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
       </div>
       <!-- casetta: torna alla mappa -->
       <a
@@ -1749,8 +1919,8 @@ body {
       <!-- testo: T.numeri -->
       <div class="e" style="left:15.934%;top:8.652%;width:16.706%;height:14.453%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt21-2"><span class="col-dfa1d3">T.numeri</span></p>
-          <p class="pt25-2">&#8203;</p>
+          <p class="pt21"><span class="col-dfa1d3">T.numeri</span></p>
+          <p class="pt25">&#8203;</p>
         </div>
       </div>
       <!-- casetta: torna alla mappa -->
@@ -1776,12 +1946,12 @@ body {
     </section>
 
     <!-- ===== SLIDE 7 · T.numeri ===== -->
-    <section class="slide" id="s7" aria-label="T.numeri" inert>
+    <section class="slide pan" id="s7" aria-label="T.numeri" inert>
       <!-- testo: T.numeri -->
       <div class="e" style="left:15.934%;top:8.652%;width:16.706%;height:14.453%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt21-2"><span class="col-dfa1d3">T.numeri</span></p>
-          <p class="pt25-2">&#8203;</p>
+          <p class="pt21"><span class="col-dfa1d3">T.numeri</span></p>
+          <p class="pt25">&#8203;</p>
         </div>
       </div>
       <div
@@ -1793,13 +1963,9 @@ body {
           background:rgba(255,255,255,0.522);"></div>
       <!-- testo: Insiemi numerici: dai numeri naturali ai numeri reali… e oltre. Quanti… -->
       <a
-        class="e bx"
+        class="e bx pbx" data-ord="0"
         href="#s8"
-        style="left:1.875%;
-          top:6.111%;
-          width:66.900%;
-          height:15.532%;
-          background:#FFFFFF;
+        style="background:#FFFFFF;
           border:0.312cqw solid #915487;"
         aria-label="Insiemi numerici: dai numeri naturali ai numeri reali… e oltre.           
      ">
@@ -1810,13 +1976,9 @@ body {
       </a>
       <!-- testo: La cardinalità di un insieme e il concetto di infinito. -->
       <a
-        class="e bx"
+        class="e bx pbx" data-ord="1"
         href="#s14"
-        style="left:30.960%;
-          top:25.182%;
-          width:66.900%;
-          height:15.532%;
-          background:#FFFFFF;
+        style="background:#FFFFFF;
           border:0.312cqw solid #B061A2;"
         aria-label="La cardinalità di un insieme e il concetto di infinito: l’albergo di Hilbert">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
@@ -1827,13 +1989,9 @@ body {
       </a>
       <!-- testo: La ricerca di numeri primi e i problemi ad essi legati: -->
       <a
-        class="e bx"
+        class="e bx pbx" data-ord="2"
         href="#s28"
-        style="left:1.875%;
-          top:48.680%;
-          width:66.900%;
-          height:20.257%;
-          background:#FFFFFF;
+        style="background:#FFFFFF;
           border:0.312cqw solid #B061A2;"
         aria-label="La ricerca di numeri primi">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
@@ -1847,13 +2005,9 @@ body {
       </a>
       <!-- testo: Oltre il teorema di Pitagora con un problema studiato da 400 anni. L’u… -->
       <a
-        class="e bx"
+        class="e bx pbx" data-ord="3"
         href="#s22"
-        style="left:28.611%;
-          top:81.643%;
-          width:69.249%;
-          height:15.532%;
-          background:#FFFFFF;
+        style="background:#FFFFFF;
           border:0.312cqw solid #B061A2;"
         aria-label="Oltre il teorema di Pitagora con un problema studiato da 400 anni:       l’ultim">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
@@ -1915,7 +2069,7 @@ body {
     </section>
 
     <!-- ===== SLIDE 35 · Geom. ===== -->
-    <section class="slide" id="s35" aria-label="Geom." inert>
+    <section class="slide pan" id="s35" aria-label="Geom." inert>
       <!-- testo: Geom. -->
       <div class="e" style="left:70.938%;top:54.936%;width:15.837%;height:12.598%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
@@ -1931,12 +2085,8 @@ body {
           background:rgba(255,255,255,0.522);"></div>
       <!-- testo: Pringles e geometrie non euclidee -->
       <div
-        class="e bx"
-        style="left:5.336%;
-          top:2.189%;
-          width:51.936%;
-          height:10.505%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="0"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Pringles e geometrie non euclidee</span></p>
@@ -1944,12 +2094,8 @@ body {
       </div>
       <!-- testo: Fette di pizza -->
       <div
-        class="e bx"
-        style="left:38.546%;
-          top:24.186%;
-          width:55.604%;
-          height:9.326%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="1"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Fette di pizza</span></p>
@@ -1957,72 +2103,36 @@ body {
       </div>
       <!-- testo: Frattali? -->
       <div
-        class="e bx"
-        style="left:5.336%;
-          top:40.934%;
-          width:55.604%;
-          height:10.505%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="2"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Frattali?</span></p>
         </div>
       </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:45.000%;top:5.111%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:78.304%;top:23.389%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:42.599%;top:39.090%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
       <!-- testo: Aerei e geodetiche -->
       <div
-        class="e bx"
-        style="left:39.060%;
-          top:56.311%;
-          width:55.604%;
-          height:10.505%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="3"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Aerei e geodetiche</span></p>
         </div>
       </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:80.867%;top:54.282%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
       <!-- testo: Nastro di Moebius -->
       <div
-        class="e bx"
-        style="left:5.336%;
-          top:73.065%;
-          width:55.604%;
-          height:10.505%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="4"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Nastro di Moebius</span></p>
         </div>
       </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:48.668%;top:68.476%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
       <!-- testo: Se la vita ti dà arance… -->
       <a
-        class="e bx"
+        class="e bx pbx" data-ord="5"
         href="#s36"
-        style="left:64.238%;
-          top:85.766%;
-          width:34.534%;
-          height:9.326%;
-          background:#FFFFFF;
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;"
         aria-label="Se la vita ti dà arance…">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
@@ -2056,7 +2166,7 @@ body {
       <!-- testo: eq.diff -->
       <div class="e" style="left:51.012%;top:91.123%;width:11.745%;height:11.741%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt19-2"><span class="col-723666">eq.diff</span></p>
+          <p class="pt19"><span class="col-723666">eq.diff</span></p>
         </div>
       </div>
       <!-- casetta: torna alla mappa -->
@@ -2082,11 +2192,11 @@ body {
     </section>
 
     <!-- ===== SLIDE 41 · eq.diff ===== -->
-    <section class="slide" id="s41" aria-label="eq.diff" inert>
+    <section class="slide pan" id="s41" aria-label="eq.diff" inert>
       <!-- testo: eq.diff -->
       <div class="e" style="left:51.012%;top:91.123%;width:11.745%;height:11.741%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt19-2"><span class="col-723666">eq.diff</span></p>
+          <p class="pt19"><span class="col-723666">eq.diff</span></p>
         </div>
       </div>
       <div
@@ -2098,12 +2208,8 @@ body {
           background:rgba(255,255,255,0.522);"></div>
       <!-- testo: Il sesto problema di Hilbert e la fluidodinamica -->
       <div
-        class="e bx"
-        style="left:5.311%;
-          top:19.769%;
-          width:55.604%;
-          height:13.065%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="1"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Il sesto problema di Hilbert e la fluidodinamica</span></p>
@@ -2111,12 +2217,8 @@ body {
       </div>
       <!-- testo: Da Thanos agli Zombie: epidemie -->
       <div
-        class="e bx"
-        style="left:3.641%;
-          top:50.192%;
-          width:55.604%;
-          height:9.927%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="3"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Da Thanos agli Zombie: epidemie</span></p>
@@ -2124,37 +2226,17 @@ body {
       </div>
       <!-- testo: I biliardi di Maryam Mirzakhani -->
       <div
-        class="e bx"
-        style="left:39.111%;
-          top:35.463%;
-          width:55.604%;
-          height:9.927%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="2"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">I biliardi di Maryam Mirzakhani</span></p>
         </div>
       </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:46.974%;top:19.205%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:81.284%;top:31.690%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:45.818%;top:45.883%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
       <!-- testo: Effetto farfalla -->
       <div
-        class="e bx"
-        style="left:39.750%;
-          top:64.907%;
-          width:55.604%;
-          height:9.927%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="4"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Effetto farfalla</span></p>
@@ -2162,41 +2244,21 @@ body {
       </div>
       <!-- testo: Pendolo doppio -->
       <div
-        class="e bx"
-        style="left:5.311%;
-          top:84.662%;
-          width:55.604%;
-          height:9.927%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="5"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Pendolo doppio</span></p>
         </div>
       </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:81.284%;top:60.120%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:43.996%;top:80.395%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
       <!-- testo: Problema dei tre corpi -->
       <div
-        class="e bx"
-        style="left:39.750%;
-          top:6.020%;
-          width:55.604%;
-          height:9.927%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="0"
+        style="background:#FFFFFF;
           border:0.312cqw solid #901471;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Problema dei tre corpi</span></p>
         </div>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:81.284%;top:3.886%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
       </div>
       <!-- casetta: torna alla mappa -->
       <a
@@ -2225,7 +2287,7 @@ body {
       <!-- testo: critt. -->
       <div class="e" style="left:32.818%;top:0.000%;width:20.761%;height:7.168%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt16-2"><span class="col-5da9e3">critt.</span></p>
+          <p class="pt16"><span class="col-5da9e3">critt.</span></p>
         </div>
       </div>
       <!-- casetta: torna alla mappa -->
@@ -2251,11 +2313,11 @@ body {
     </section>
 
     <!-- ===== SLIDE 43 · critt. ===== -->
-    <section class="slide" id="s43" aria-label="critt." inert>
+    <section class="slide pan" id="s43" aria-label="critt." inert>
       <!-- testo: critt. -->
       <div class="e" style="left:32.818%;top:0.000%;width:20.761%;height:7.168%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt16-2"><span class="col-5da9e3">critt.</span></p>
+          <p class="pt16"><span class="col-5da9e3">critt.</span></p>
         </div>
       </div>
       <div
@@ -2267,13 +2329,9 @@ body {
           background:rgba(255,255,255,0.522);"></div>
       <!-- testo: Numeri primi e crittografia -->
       <a
-        class="e bx"
+        class="e bx pbx" data-ord="0"
         href="#s44"
-        style="left:5.311%;
-          top:7.668%;
-          width:55.604%;
-          height:21.388%;
-          background:#FFFFFF;
+        style="background:#FFFFFF;
           border:0.312cqw solid #2E7AB4;"
         aria-label="Numeri primi e crittografia">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
@@ -2282,20 +2340,12 @@ body {
       </a>
       <!-- testo: La macchina di Turing -->
       <div
-        class="e bx"
-        style="left:27.224%;
-          top:63.057%;
-          width:55.604%;
-          height:21.388%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="1"
+        style="background:#FFFFFF;
           border:0.312cqw solid #2E7AB4;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">La macchina di Turing</span></p>
         </div>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:68.776%;top:69.266%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
       </div>
       <!-- casetta: torna alla mappa -->
       <a
@@ -2324,7 +2374,7 @@ body {
       <!-- testo: origini -->
       <div class="e" style="left:76.929%;top:23.599%;width:9.236%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt18-2"><span class="col-cceef5">origini</span></p>
+          <p class="pt18"><span class="col-cceef5">origini</span></p>
         </div>
       </div>
       <!-- casetta: torna alla mappa -->
@@ -2350,11 +2400,11 @@ body {
     </section>
 
     <!-- ===== SLIDE 52 · origini ===== -->
-    <section class="slide" id="s52" aria-label="origini" inert>
+    <section class="slide pan" id="s52" aria-label="origini" inert>
       <!-- testo: origini -->
       <div class="e" style="left:76.929%;top:23.599%;width:9.236%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt18-2"><span class="col-cceef5">origini</span></p>
+          <p class="pt18"><span class="col-cceef5">origini</span></p>
         </div>
       </div>
       <div
@@ -2366,54 +2416,30 @@ body {
           background:rgba(255,255,255,0.522);"></div>
       <!-- testo: Coniche -->
       <div
-        class="e bx"
-        style="left:3.257%;
-          top:7.146%;
-          width:54.724%;
-          height:12.523%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="0"
+        style="background:#FFFFFF;
           border:0.312cqw solid #723666;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Coniche</span></p>
         </div>
       </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:43.922%;top:6.378%;width:12.156%;height:14.059%;">
-        <span>in arrivo</span>
-      </div>
       <!-- testo: Pi greco -->
       <div
-        class="e bx"
-        style="left:39.598%;
-          top:30.886%;
-          width:54.724%;
-          height:12.523%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="1"
+        style="background:#FFFFFF;
           border:0.312cqw solid #723666;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Pi greco</span></p>
         </div>
       </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:82.167%;top:30.117%;width:12.156%;height:14.059%;">
-        <span>in arrivo</span>
-      </div>
       <!-- testo: Sezione aurea -->
       <div
-        class="e bx"
-        style="left:3.257%;
-          top:59.648%;
-          width:54.724%;
-          height:12.523%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="2"
+        style="background:#FFFFFF;
           border:0.312cqw solid #723666;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Sezione aurea</span></p>
         </div>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:43.922%;top:58.111%;width:12.156%;height:14.059%;">
-        <span>in arrivo</span>
       </div>
       <!-- casetta: torna alla mappa -->
       <a
@@ -2442,8 +2468,8 @@ body {
       <!-- testo: a.num. -->
       <div class="e" style="left:55.060%;top:35.997%;width:16.263%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt21-2"><span class="col-7db9e3">a.num.</span></p>
-          <p class="pt25-2">&#8203;</p>
+          <p class="pt21"><span class="col-7db9e3">a.num.</span></p>
+          <p class="pt25">&#8203;</p>
         </div>
       </div>
       <!-- casetta: torna alla mappa -->
@@ -2469,12 +2495,12 @@ body {
     </section>
 
     <!-- ===== SLIDE 54 · a.num. ===== -->
-    <section class="slide" id="s54" aria-label="a.num." inert>
+    <section class="slide pan" id="s54" aria-label="a.num." inert>
       <!-- testo: a.num. -->
       <div class="e" style="left:55.060%;top:35.997%;width:16.263%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt21-2"><span class="col-7db9e3">a.num.</span></p>
-          <p class="pt25-2">&#8203;</p>
+          <p class="pt21"><span class="col-7db9e3">a.num.</span></p>
+          <p class="pt25">&#8203;</p>
         </div>
       </div>
       <div
@@ -2486,12 +2512,8 @@ body {
           background:rgba(255,255,255,0.522);"></div>
       <!-- testo: Le matrici e il pagerank di Google -->
       <div
-        class="e bx"
-        style="left:3.257%;
-          top:7.146%;
-          width:54.724%;
-          height:12.523%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="0"
+        style="background:#FFFFFF;
           border:0.312cqw solid #723666;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Le matrici e il pagerank di Google </span></p>
@@ -2499,24 +2521,12 @@ body {
       </div>
       <!-- testo: Polinomi, curve e Toy Story -->
       <div
-        class="e bx"
-        style="left:40.722%;
-          top:58.101%;
-          width:54.724%;
-          height:12.523%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="1"
+        style="background:#FFFFFF;
           border:0.312cqw solid #723666;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Polinomi, curve e Toy Story</span></p>
         </div>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:45.710%;top:5.475%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:82.517%;top:55.339%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
       </div>
       <!-- casetta: torna alla mappa -->
       <a
@@ -2545,7 +2555,7 @@ body {
       <!-- testo: teo.giochi -->
       <div class="e" style="left:67.560%;top:35.131%;width:13.353%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt15-2"><span class="col-7abde4">teo.giochi</span></p>
+          <p class="pt15"><span class="col-7abde4">teo.giochi</span></p>
         </div>
       </div>
       <!-- casetta: torna alla mappa -->
@@ -2571,11 +2581,11 @@ body {
     </section>
 
     <!-- ===== SLIDE 56 · teo.giochi ===== -->
-    <section class="slide" id="s56" aria-label="teo.giochi" inert>
+    <section class="slide pan" id="s56" aria-label="teo.giochi" inert>
       <!-- testo: teo.giochi -->
       <div class="e" style="left:67.560%;top:35.131%;width:13.353%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt15-2"><span class="col-7abde4">teo.giochi</span></p>
+          <p class="pt15"><span class="col-7abde4">teo.giochi</span></p>
         </div>
       </div>
       <div
@@ -2587,20 +2597,12 @@ body {
           background:rgba(255,255,255,0.522);"></div>
       <!-- testo: Benford e gli evasori fiscali -->
       <div
-        class="e bx"
-        style="left:4.924%;
-          top:14.447%;
-          width:54.724%;
-          height:12.523%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="0"
+        style="background:#FFFFFF;
           border:0.312cqw solid #723666;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Benford e gli evasori fiscali</span></p>
         </div>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:45.710%;top:12.776%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
       </div>
       <!-- casetta: torna alla mappa -->
       <a
@@ -2629,7 +2631,7 @@ body {
       <!-- testo: Economia -->
       <div class="e" style="left:57.271%;top:50.000%;width:93.182%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt13-2"><span class="col-cfe4f7">Economia</span></p>
+          <p class="pt13"><span class="col-cfe4f7">Economia</span></p>
         </div>
       </div>
       <!-- casetta: torna alla mappa -->
@@ -2655,11 +2657,11 @@ body {
     </section>
 
     <!-- ===== SLIDE 58 · Economia ===== -->
-    <section class="slide" id="s58" aria-label="Economia" inert>
+    <section class="slide pan" id="s58" aria-label="Economia" inert>
       <!-- testo: Economia -->
       <div class="e" style="left:57.271%;top:50.000%;width:93.182%;height:11.134%;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-          <p class="pt13-2"><span class="col-cfe4f7">Economia</span></p>
+          <p class="pt13"><span class="col-cfe4f7">Economia</span></p>
         </div>
       </div>
       <div
@@ -2671,20 +2673,12 @@ body {
           background:rgba(255,255,255,0.522);"></div>
       <!-- testo: Numero di Eulero -->
       <div
-        class="e bx"
-        style="left:4.924%;
-          top:14.447%;
-          width:54.724%;
-          height:12.523%;
-          background:#FFFFFF;
+        class="e bx pbx" data-soon data-ord="0"
+        style="background:#FFFFFF;
           border:0.312cqw solid #723666;">
         <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
           <p class="pt18"><span class="col-nero">Numero di Eulero</span></p>
         </div>
-      </div>
-      <!-- «in arrivo» -->
-      <div class="e soon" style="left:45.710%;top:12.776%;width:12.272%;height:14.194%;">
-        <span>in arrivo</span>
       </div>
       <!-- casetta: torna alla mappa -->
       <a
@@ -2751,8 +2745,8 @@ body {
               background:#FFFFFF;
               border:0.312cqw solid #901471;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt19-2"><span class="col-nero">Insiemi numerici: dai numeri naturali ai numeri reali… e oltre.           </span></p>
-              <p class="pt19-2"><span class="grassetto col-viola"><span
+              <p class="pt19"><span class="col-nero">Insiemi numerici: dai numeri naturali ai numeri reali… e oltre.           </span></p>
+              <p class="pt19"><span class="grassetto col-viola"><span
                 class="arw" aria-hidden="true"></span>Quanti zeri può avere un polinomio?</span></p>
             </div>
           </div>
@@ -3133,7 +3127,7 @@ body {
               background:#FFFFFF;
               border:0.312cqw solid #901471;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt19-2"><span class="col-nero">Cosa è uno </span><span
+              <p class="pt19"><span class="col-nero">Cosa è uno </span><span
                 class="grassetto col-viola">zero </span><span class="col-nero">(o </span><span
                 class="grassetto col-viola">radice</span><span class="col-nero">) </span><span
                 class="col-nero">di un polinomio?</span></p>
@@ -3530,7 +3524,7 @@ body {
               background:#FFFFFF;
               border:0.312cqw solid #FF6000;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt19-2 al-centro"><span class="grassetto col-arancione">L’albergo di Hilbert</span></p>
+              <p class="pt19 al-centro"><span class="grassetto col-arancione">L’albergo di Hilbert</span></p>
             </div>
           </div>
           <!-- testo: Hilbert ha un albergo con infinite stanze, tutte occupate. -->
@@ -3780,7 +3774,7 @@ body {
               background:#FFFFFF;
               border:0.312cqw solid #1C4587;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt19-2 al-centro"><span class="col-nero">Oltre il teorema di Pitagora con un problema studiato da 400 anni:       </span><span
+              <p class="pt19 al-centro"><span class="col-nero">Oltre il teorema di Pitagora con un problema studiato da 400 anni:       </span><span
                 class="grassetto col-blu">l’ultimo teorema di Fermat</span></p>
             </div>
           </div>
@@ -4162,7 +4156,7 @@ body {
               background:#FFFFFF;
               border:0.312cqw solid #017221;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt19-2 al-centro"><span class="grassetto col-verde">I primi di Mersenne</span></p>
+              <p class="pt19 al-centro"><span class="grassetto col-verde">I primi di Mersenne</span></p>
             </div>
           </div>
           <!-- testo: Marin Mersenne [compare al passo 1] -->
@@ -4322,7 +4316,7 @@ body {
               background:#FFFFFF;
               border:0.312cqw solid #017221;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt19-2 al-centro"><span class="grassetto col-verde">I primi di Fermat</span></p>
+              <p class="pt19 al-centro"><span class="grassetto col-verde">I primi di Fermat</span></p>
             </div>
           </div>
           <!-- testo: Pierre de Fermat [compare al passo 1] -->
@@ -4566,7 +4560,7 @@ body {
               background:#FFFFFF;
               border:0.312cqw solid #017221;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt19-2 al-centro"><span class="grassetto col-verde">Premi</span></p>
+              <p class="pt19 al-centro"><span class="grassetto col-verde">Premi</span></p>
             </div>
           </div>
         </div>
@@ -4595,7 +4589,7 @@ body {
               background:#FFFFFF;
               border:0.312cqw solid #FF6000;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt19-1 al-centro"><span class="col-nero">Se la vita ti dà arance…</span></p>
+              <p class="pt19 al-centro"><span class="col-nero">Se la vita ti dà arance…</span></p>
             </div>
           </div>
           <!-- testo: Qual è il modo migliore per sistemare dei dischi uguali in una scatola… -->
@@ -4834,7 +4828,7 @@ body {
               height:9.974%;
               border:0.312cqw solid #03A382;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt21-3 al-centro"><span class="col-nero">Numeri primi e crittografia</span></p>
+              <p class="pt21 al-centro"><span class="col-nero">Numeri primi e crittografia</span></p>
             </div>
           </div>
           <!-- testo: Scopo della crittografia: mandare messaggi cifrati, che solo il destin… -->
@@ -5028,7 +5022,7 @@ body {
               height:11.134%;
               border:0.312cqw solid #007059;">
             <div class="t" style="padding:1.000cqw 1.000cqw 1.000cqw 1.000cqw;justify-content:flex-start">
-              <p class="pt19-2 al-centro"><span class="col-nero">Crittografia RSA</span></p>
+              <p class="pt19 al-centro"><span class="col-nero">Crittografia RSA</span></p>
             </div>
           </div>
           <!-- testo: La chiave pubblica è data da una coppia di numeri (e, n) e quella priv… -->
@@ -5603,6 +5597,10 @@ body {
     <h2>Indice</h2>
     <button id="tocx" aria-label="Chiudi l’indice">&times;</button>
     <ul id="tocl"></ul>
+    <!-- accesso all'editor (si carica da editor.js solo quando serve) -->
+    <div id="tocfoot">
+      <button id="areabtn" type="button">Area personale</button>
+    </div>
   </nav>
   <!-- suggerimento «Clicca per continuare» -->
   <div id="hint" aria-live="polite">Clicca per continuare &#8250;</div>
@@ -5619,6 +5617,7 @@ body {
 
   <!-- ===== FINESTRA: crediti ===== -->
   <dialog id="crd">
+    <p>Questo sito ha scopo puramente educativo.</p>
     <p>La mappa della matematica usata come sfondo è opera di <strong>Dominic Walliman</strong> (Domain of Science).</p>
     <p><a href="https://www.domainofscience.com" target="_blank" rel="noopener">domainofscience.com</a></p>
     <form method="dialog">
@@ -5635,8 +5634,9 @@ body {
   //   3. Vista verticale (vapply, vnext, ...)
   //   4. Indice (menu a tre linee)
   //   5. Biografie dei matematici
-  //   6. Eventi (clic, tastiera, scorrimento col dito)
+  //   6. Eventi (clic, tastiera, rotella, scorrimento col dito)
   //   7. Misure: riquadri che si allungano, altezza dei blocchi, cerchio viola
+  //   8. Panoramiche automatiche e approfondimenti scritti con l'editor (contenuti/*.json)
   // ======================================================================
   // ORDINE DELLE SLIDE per frecce e tasti (ogni numero è l'id di una slide #sNN o di una vista
   // verticale).
@@ -5776,6 +5776,13 @@ body {
   };
   // Id delle viste verticali.
   var VIEWIDS = [8, 14, 22, 28, 36, 44];
+  // Tasti che nelle viste verticali scorrono verso il basso / verso l'alto.
+  var KEYS_DOWN = ['ArrowDown', 'PageDown', ' '];
+  var KEYS_UP = ['ArrowUp', 'PageUp'];
+  // Pausa (ms) che separa due gesti della rotella.
+  var WHEEL_PAUSE = 250;
+  // Distanza dal fondo (px) sotto la quale la vista si considera già in fondo.
+  var BOTTOM_GAP = 60;
   var V = {};
   var HOME = 2;
   // Slide panoramica di ogni zona: avanti/indietro passa da una panoramica all'altra (o alla mappa).
@@ -5931,8 +5938,8 @@ body {
       e.classList.toggle('in', +e.dataset.a <= s);
     });
   }
-  // Prepara l'elenco dei passi (blocchi, animazioni, pulsanti finali) di ogni vista verticale.
-  VIEWIDS.forEach(function (id) {
+  // Prepara l'elenco dei passi (blocchi, animazioni, pulsanti finali) di una vista verticale.
+  function initView(id) {
     var v = document.getElementById('v' + id);
     var U = [];
     v.querySelectorAll('.vblk').forEach(function (bk) {
@@ -5942,7 +5949,7 @@ body {
       });
       var vis = [].some.call(bk.querySelectorAll(':scope>.vs>.e:not([data-a])'), function (e) {
         return e.classList.contains('fm') || e.classList.contains('i') || e.textContent.replace(/\u200b/g, '').trim();
-      });
+      }) || !!bk.querySelector(':scope>.vs>.fe:not(.ap)');
       if (vis || !m) {
         U.push({ bk: bk, s: 0 });
       }
@@ -5952,7 +5959,8 @@ body {
     });
     U.push({ end: v.querySelector('.vend') });
     V[id] = { el: v, U: U, vi: 0 };
-  });
+  }
+  VIEWIDS.forEach(initView);
   // Mostra/nasconde un passo della vista verticale.
   function vapply(u, on) {
     if (u.end) {
@@ -6029,6 +6037,33 @@ body {
     vx(v);
     arm();
   }
+  // --- comandi della vista verticale per tastiera, rotella e dito ---
+  // Vista verticale aperta in questo momento (null se siamo su una slide normale).
+  function curView() {
+    return V[cur] || null;
+  }
+  // Vero se la vista è scorsa fino in fondo, a meno di BOTTOM_GAP pixel (o se è tutta visibile
+  // senza scorrere).
+  function atBottom(v) {
+    var s = v.el;
+    return s.scrollTop + s.clientHeight >= s.scrollHeight - BOTTOM_GAP;
+  }
+  // Vero se restano passi ancora nascosti.
+  function hasMore(v) {
+    return v.vi < v.U.length;
+  }
+  // Scorre la vista di una frazione f dell'altezza dello schermo (f > 0 giù, f < 0 su).
+  function vscroll(v, f) {
+    v.el.scrollBy({ top: f * v.el.clientHeight, behavior: 'smooth' });
+  }
+  // Giù: prima si legge ciò che è già comparso, poi (arrivati in fondo) si mostra il passo dopo.
+  function vdown(v) {
+    if (!atBottom(v)) {
+      vscroll(v, 0.6);
+    } else if (hasMore(v)) {
+      vnext();
+    }
+  }
   // Avanti (+1) o indietro (-1): prima i passi di animazione, poi la slide successiva/precedente.
   function go(d) {
     if (V[cur]) {
@@ -6047,6 +6082,11 @@ body {
       setStep(cur, step - 1);
       return;
     }
+    jump(d);
+  }
+  // Passa alla slide successiva (+1) o precedente (-1) senza scorrere i passi di animazione.
+  // Dalle panoramiche si va alla panoramica della zona vicina.
+  function jump(d) {
     var p = PAN.indexOf(cur);
     if (p >= 0) {
       var t = PAN[p + d] || HOME;
@@ -6082,56 +6122,64 @@ body {
     a.href = href;
     return a;
   }
-  var li0 = mk('li');
-  var a0 = link('#s2', 'Mappa');
-  a0.dataset.lo = 2;
-  a0.dataset.hi = 2;
-  li0.appendChild(a0);
-  tl.appendChild(li0);
-  TOC.forEach(function (s) {
-    var li = mk('li');
-    var row = mk('div', 'shr');
-    var hd = link('#s' + (s.lo + 1), s.name);
-    var b = mk('button', 'chb');
-    var ul = mk('ul');
-    hd.className = 'sh';
-    b.type = 'button';
-    b.setAttribute('aria-expanded', 'false');
-    b.setAttribute('aria-label', 'Mostra le voci di ' + s.name);
-    ul.hidden = true;
-    b.insertAdjacentHTML('beforeend', '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
-    b.onclick = function () {
-      var o = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', o);
-      ul.hidden = !o;
-    };
-    hd.dataset.lo = s.lo;
-    hd.dataset.hi = s.hi;
-    row.appendChild(hd);
-    row.appendChild(b);
-    s.pages.forEach(function (p) {
-      var l = mk('li');
-      if (p[1]) {
-        var a = link('#s' + p[1], p[0]);
-        a.dataset.lo = p[2];
-        a.dataset.hi = p[3];
-        l.appendChild(a);
-      } else {
-        var sp = mk('span', 'soon', p[0] + ' ');
-        sp.appendChild(mk('em', '', 'in arrivo'));
-        l.appendChild(sp);
-      }
-      ul.appendChild(l);
+  // Costruisce (o ricostruisce, dopo aver caricato nuovi approfondimenti) l'elenco dell'indice.
+  function buildToc() {
+    tl.innerHTML = '';
+    secs.length = 0;
+    var li0 = mk('li');
+    var a0 = link('#s2', 'Mappa');
+    a0.dataset.lo = 2;
+    a0.dataset.hi = 2;
+    li0.appendChild(a0);
+    tl.appendChild(li0);
+    TOC.forEach(function (s) {
+      var li = mk('li');
+      var row = mk('div', 'shr');
+      var hd = link('#s' + (s.lo + 1), s.name);
+      var b = mk('button', 'chb');
+      var ul = mk('ul');
+      hd.className = 'sh';
+      b.type = 'button';
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-label', 'Mostra le voci di ' + s.name);
+      ul.hidden = true;
+      b.insertAdjacentHTML('beforeend', '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+      b.onclick = function () {
+        var o = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', o);
+        ul.hidden = !o;
+      };
+      hd.dataset.lo = s.lo;
+      hd.dataset.hi = s.hi;
+      row.appendChild(hd);
+      row.appendChild(b);
+      s.pages.forEach(function (p) {
+        var l = mk('li');
+        if (p[1]) {
+          var a = link('#s' + p[1], p[0]);
+          a.dataset.lo = p[2];
+          a.dataset.hi = p[3];
+          l.appendChild(a);
+        } else {
+          var sp = mk('span', 'soon', p[0] + ' ');
+          sp.appendChild(mk('em', '', 'in arrivo'));
+          l.appendChild(sp);
+        }
+        ul.appendChild(l);
+      });
+      li.appendChild(row);
+      li.appendChild(ul);
+      tl.appendChild(li);
+      secs.push({ b: b, h: hd, ul: ul });
+      hd.dataset.ex = (s.extra || []).join(' ');
     });
-    li.appendChild(row);
-    li.appendChild(ul);
-    tl.appendChild(li);
-    secs.push({ b: b, h: hd, ul: ul });
-  });
+  }
+  buildToc();
   // Evidenzia nell'indice la voce corrispondente alla slide corrente.
   function markToc() {
     tl.querySelectorAll('.sh').forEach(function (b) {
-      b.classList.toggle('cur', cur >= +b.dataset.lo && cur <= +b.dataset.hi);
+      var ex = (b.dataset.ex || '').split(' ').indexOf(String(cur)) >= 0;
+      b.classList.toggle('cur', ex || (cur >= +b.dataset.lo && cur <= +b.dataset.hi));
     });
     tl.querySelectorAll('a:not(.sh)').forEach(function (a) {
       var c = cur >= +a.dataset.lo && cur <= +a.dataset.hi;
@@ -6391,9 +6439,9 @@ body {
     var b = BIO[k];
     document.getElementById('bioh').textContent = b.n;
     document.getElementById('biot').innerHTML = b.t;
-    document.getElementById('bios').innerHTML = 'Fonte: ' + b.s.map(function (s) {
+    document.getElementById('bios').innerHTML = b.s.length ? 'Fonte: ' + b.s.map(function (s) {
       return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a>';
-    }).join(' · ');
+    }).join(' · ') : '';
     hint.classList.remove('show');
     clearTimeout(ht);
     bio.showModal();
@@ -6475,18 +6523,63 @@ body {
     if (body.classList.contains('intro-on') || tocOpen()) {
       return;
     }
+    if (e.key === 'Home') {
+      location.hash = '#s' + HOME;
+      return;
+    }
+    var v = curView();
+    if (v) {
+      // Vista verticale: su/giù scorrono; destra/sinistra non fanno niente, perché premute per
+      // sbaglio porterebbero altrove (si esce con i pulsanti in fondo, l'indice o Esc).
+      if (KEYS_DOWN.indexOf(e.key) >= 0) {
+        e.preventDefault();
+        vdown(v);
+      } else if (KEYS_UP.indexOf(e.key) >= 0) {
+        e.preventDefault();
+        vscroll(v, -0.6);
+      }
+      return;
+    }
+    // Slide normale: destra/sinistra (e i tasti pagina) vanno avanti e indietro.
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();
       go(1);
     } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
       go(-1);
-    } else if (e.key === 'Home') {
-      location.hash = '#s' + HOME;
     }
   });
+  // Rotella del mouse (o due dita sul trackpad) nelle viste verticali: la pagina scorre da sola;
+  // quando è in fondo, un nuovo movimento verso il basso mostra il passo successivo. Un gesto
+  // continuo conta come uno solo: si sblocca dopo WHEEL_PAUSE ms senza movimento.
+  var wheelLock = false;
+  var wheelTimer = null;
+  addEventListener('wheel', function (e) {
+    var v = curView();
+    if (!v || document.querySelector('dialog[open]') || tocOpen()) {
+      return;
+    }
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function () {
+      wheelLock = false;
+    }, WHEEL_PAUSE);
+    if (e.deltaY > 0 && !wheelLock && atBottom(v) && hasMore(v)) {
+      wheelLock = true;
+      vnext();
+    } else if (e.deltaY !== 0) {
+      wheelLock = true;
+    }
+  }, { passive: true });
+  // Dito: scorrimento orizzontale = slide successiva/precedente (non nelle viste verticali,
+  // dove non fa niente); nelle viste verticali, uno scorrimento verso l'alto quando la pagina è
+  // già in fondo mostra il passo successivo.
   var x0 = null;
+  var y0 = null;
+  var startBottom = false;
   addEventListener('touchstart', function (e) {
     x0 = e.touches[0].clientX;
+    y0 = e.touches[0].clientY;
+    var v = curView();
+    startBottom = !!v && atBottom(v);
   }, { passive: true });
   addEventListener('touchend', function (e) {
     if (x0 === null) {
@@ -6497,7 +6590,15 @@ body {
       return;
     }
     var dx = e.changedTouches[0].clientX - x0;
+    var dy = e.changedTouches[0].clientY - y0;
     x0 = null;
+    var v = curView();
+    if (v) {
+      if (dy < -50 && Math.abs(dy) > Math.abs(dx) && startBottom && hasMore(v)) {
+        vnext();
+      }
+      return;
+    }
     if (Math.abs(dx) > 70) {
       go(dx < 0 ? 1 : -1);
     }
@@ -6558,7 +6659,7 @@ body {
   // Calcola l'altezza di ogni blocco della vista verticale in base al suo contenuto.
   function vmeasure() {
     anchor();
-    document.querySelectorAll('.vblk').forEach(function (bk) {
+    document.querySelectorAll('.vblk:not(.flow)').forEach(function (bk) {
       var vs = bk.firstElementChild;
       var u = vs.clientWidth / 100;
       var H = vs.clientHeight;
@@ -6600,7 +6701,8 @@ body {
   }
   // Allunga i riquadri (.bx) se il testo non ci sta, poi ricalcola le altezze.
   function fit() {
-    document.querySelectorAll('.bx').forEach(function (b) {
+    layoutPans();
+    document.querySelectorAll('.bx:not(.pbx)').forEach(function (b) {
       var t = b.firstElementChild;
       if (!t || !t.classList.contains('t')) {
         return;
@@ -6649,7 +6751,507 @@ body {
     clearTimeout(fit.t);
     fit.t = setTimeout(fit, 150);
   });
+  /* ======================================================================
+     8. PANORAMICHE AUTOMATICHE E APPROFONDIMENTI SCRITTI CON L'EDITOR
+     ====================================================================== */
+  // --- disposizione automatica dei riquadri nelle panoramiche (misure in % della slide) ---
+  var PAN_TOP = 4;        // margine in alto
+  var PAN_BOTTOM = 96;    // margine in basso
+  var PAN_SIDE = 4;       // distanza dei riquadri dai bordi destro e sinistro
+  var PAN_WIDTH = 58;     // larghezza dei riquadri
+  var PAN_GAP_MIN = 2.5;  // spazio minimo tra due riquadri
+  var PAN_GAP_MAX = 9;    // spazio massimo tra due riquadri
+  var PAN_MIN_FONT = 0.7; // se i riquadri sono tanti, il testo si riduce al massimo fino al 70%
+  var HOME_MARGIN = 1.5;  // distanza minima dei riquadri dalla casetta
+  // Somma dei numeri di un elenco.
+  function sum(list) {
+    return list.reduce(function (a, b) {
+      return a + b;
+    }, 0);
+  }
+  // Riquadri di una panoramica, nell'ordine in cui vanno mostrati (data-ord).
+  function panBoxes(sec) {
+    return [].slice.call(sec.querySelectorAll('.pbx')).sort(function (a, b) {
+      return +a.dataset.ord - +b.dataset.ord;
+    });
+  }
+  // Altezze dei riquadri, in % dell'altezza della slide.
+  function panHeights(boxes, H) {
+    return boxes.map(function (b) {
+      return b.offsetHeight / H * 100;
+    });
+  }
+  // Rettangolo (in %) occupato da un elemento posizionato con left/top/width/height.
+  function rectOf(e) {
+    var s = e.style;
+    var r = { left: parseFloat(s.left), top: parseFloat(s.top), width: parseFloat(s.width), height: parseFloat(s.height) };
+    r.right = r.left + r.width;
+    r.bottom = r.top + r.height;
+    return r;
+  }
+  // Aggiunge l'etichetta «in arrivo» ai riquadri che non portano ancora da nessuna parte.
+  function soonBadges(sec) {
+    sec.querySelectorAll('.pbx[data-soon]').forEach(function (b) {
+      if (!b.querySelector('.sb')) {
+        b.appendChild(mk('span', 'sb', 'in arrivo'));
+      }
+    });
+  }
+  // Dispone i riquadri di una panoramica a zig-zag (sinistra, destra, sinistra, ...),
+  // distribuiti in altezza; se non ci stanno, rimpicciolisce un po' il testo.
+  function layoutPan(sec) {
+    var boxes = panBoxes(sec);
+    var H = sec.clientHeight;
+    var n = boxes.length;
+    if (!n || !H) {
+      return;
+    }
+    soonBadges(sec);
+    sec.style.setProperty('--pw', PAN_WIDTH + '%');
+    sec.style.removeProperty('--pk');
+    var avail = PAN_BOTTOM - PAN_TOP;
+    var hs = panHeights(boxes, H);
+    if (sum(hs) + PAN_GAP_MIN * (n - 1) > avail) {
+      var k = (avail - PAN_GAP_MIN * (n - 1)) / sum(hs);
+      sec.style.setProperty('--pk', Math.max(PAN_MIN_FONT, k));
+      hs = panHeights(boxes, H);
+    }
+    var gap = n > 1 ? Math.min(PAN_GAP_MAX, Math.max(PAN_GAP_MIN, (avail - sum(hs)) / (n - 1))) : 0;
+    var total = sum(hs) + gap * (n - 1);
+    var y = PAN_TOP + Math.max(0, avail - total) * 0.4;
+    var home = sec.querySelector('.home');
+    var hr = home ? rectOf(home) : null;
+    boxes.forEach(function (b, i) {
+      var left = i % 2 ? 100 - PAN_SIDE - PAN_WIDTH : PAN_SIDE;
+      // se il riquadro finirebbe sulla casetta, si sposta di lato quanto basta
+      var sameRows = hr && y < hr.bottom + HOME_MARGIN && y + hs[i] > hr.top - HOME_MARGIN;
+      if (sameRows && left < hr.right + HOME_MARGIN && left + PAN_WIDTH > hr.left - HOME_MARGIN) {
+        left = hr.left < 50 ? hr.right + HOME_MARGIN : hr.left - HOME_MARGIN - PAN_WIDTH;
+      }
+      b.style.left = left + '%';
+      b.style.top = y + '%';
+      y += hs[i] + gap;
+    });
+  }
+  // Dispone i riquadri di tutte le panoramiche (chiamata da fit, anche quando cambia la finestra).
+  function layoutPans() {
+    document.querySelectorAll('.pan').forEach(layoutPan);
+  }
+
+  // --- approfondimenti scritti con l'editor ---
+  // Ogni approfondimento è un file contenuti/NOME.json; l'elenco è in contenuti/elenco.json.
+  var CONTENUTI = 'contenuti/';
+  // Libreria per scrivere le formule in LaTeX (si carica solo se serve).
+  var KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+  // Temi (sfondo + colore d'accento), presi dagli approfondimenti già presenti.
+  var TEMI = {
+    rosa: { nome: 'Rosa', sfondo: '#ffe8fa', accento: '#901471' },
+    giallo: { nome: 'Giallo', sfondo: '#fbf4df', accento: '#FF6000' },
+    azzurro: { nome: 'Azzurro', sfondo: '#e0f5f9', accento: '#1C4587' },
+    verde: { nome: 'Verde', sfondo: '#e5ffdc', accento: '#017221' },
+    pesca: { nome: 'Pesca', sfondo: '#fdf2e5', accento: '#FF6000' },
+    acqua: { nome: 'Acquamarina', sfondo: '#e8fff8', accento: '#007059' }
+  };
+  // Approfondimenti caricati: numero -> dati.
+  var NUOVI = {};
+  // Rende sicuro un testo da inserire nell'HTML.
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // Confronta due titoli senza badare a maiuscole e spazi.
+  function norm(s) {
+    return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  // Carica KaTeX una volta sola; la promessa si risolve anche se la rete non c'è.
+  var katexReady = null;
+  function loadKatex() {
+    if (!katexReady) {
+      katexReady = new Promise(function (ok) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = KATEX + 'katex.min.css';
+        document.head.appendChild(css);
+        var js = document.createElement('script');
+        js.src = KATEX + 'katex.min.js';
+        js.onload = js.onerror = ok;
+        document.head.appendChild(js);
+      });
+    }
+    return katexReady;
+  }
+  // Formula LaTeX -> HTML (display = formula su una riga a sé, centrata).
+  function tex(t, display) {
+    if (!window.katex) {
+      return '<code>' + esc(t) + '</code>';
+    }
+    return window.katex.renderToString(t, { displayMode: display, throwOnError: false });
+  }
+  // Testo di una riga con le abbreviazioni dell'editor:
+  //   **grassetto**   *corsivo*   ==evidenziato col colore del tema==   $formula$   $$formula grande$$
+  function inline(s) {
+    return String(s || '').split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/).map(function (part, i) {
+      if (i % 2) {
+        var big = part.charAt(1) === '$';
+        return tex(big ? part.slice(2, -2) : part.slice(1, -1), big);
+      }
+      return esc(part)
+        .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+        .replace(/==(.+?)==/g, '<mark>$1</mark>')
+        .replace(/\*(.+?)\*/g, '<i>$1</i>')
+        .replace(/\n/g, '<br>');
+    }).join('');
+  }
+  // Testo su più paragrafi: una riga vuota separa i paragrafi; righe che iniziano con «- »
+  // formano un elenco puntato.
+  function rich(s) {
+    return String(s || '').split(/\n\s*\n/).filter(function (p) {
+      return p.trim();
+    }).map(function (p) {
+      var lines = p.trim().split('\n');
+      var isList = lines.every(function (l) {
+        return /^\s*- /.test(l);
+      });
+      if (isList) {
+        return '<ul>' + lines.map(function (l) {
+          return '<li>' + inline(l.replace(/^\s*- /, '')) + '</li>';
+        }).join('') + '</ul>';
+      }
+      return '<p>' + inline(p.trim()) + '</p>';
+    }).join('');
+  }
+  // Crea un elemento HTML a partire da un pezzo di HTML già pronto.
+  function mkHtml(tag, cls, html) {
+    var e = mk(tag, cls);
+    e.innerHTML = html;
+    return e;
+  }
+  // Fa comparire un elemento al passo n; con dx (in cqw) arriva scivolando di lato.
+  function stepIn(e, n, dx) {
+    e.classList.add('a');
+    e.dataset.a = n;
+    if (dx) {
+      e.classList.add('fly');
+      e.style.setProperty('--dx', dx + 'cqw');
+      e.style.setProperty('--dy', '0cqw');
+    }
+  }
+  // Biografia salvata dall'editor -> formato di BIO.
+  function bioFromData(b) {
+    return {
+      n: b.nome,
+      t: inline(b.testo) + (b.campi ? '<br><b>Campi:</b> ' + esc(b.campi) : ''),
+      s: (b.fonti || []).filter(function (f) {
+        return /^https?:\/\//.test(f[1]);
+      }).map(function (f) {
+        return [esc(f[0] || f[1]), esc(f[1])];
+      })
+    };
+  }
+  // Rende cliccabile un ritratto (apre la biografia), se la biografia esiste.
+  function makeBioButton(e, key) {
+    if (!key || !BIO[key]) {
+      return;
+    }
+    e.classList.add('ph');
+    e.dataset.bio = key;
+    e.setAttribute('role', 'button');
+    e.tabIndex = 0;
+    e.setAttribute('aria-label', 'Biografia di ' + BIO[key].n);
+  }
+  // Un costruttore per ogni tipo di elemento. d = dati dell'elemento, n = passo (0 = subito).
+  var ELEMENTI = {
+    titolo: function (d) {
+      return mkHtml('div', 'fe nv-titolo', '<span>' + inline(d.testo) + '</span>');
+    },
+    testo: function (d) {
+      return mkHtml('div', 'fe nv-testo', rich(d.testo));
+    },
+    riquadro: function (d) {
+      return mkHtml('div', 'fe nv-box', rich(d.testo));
+    },
+    formula: function (d) {
+      return mkHtml('div', 'fe nv-formula', tex(d.tex || '', true));
+    },
+    immagine: function (d) {
+      var f = mkHtml('figure', 'fe nv-img' + (d.bordo ? ' bordo' : ''), '<img alt="">');
+      f.style.width = (d.larghezza || 60) + '%';
+      f.firstChild.src = d.src || '';
+      f.firstChild.alt = d.didascalia || '';
+      if (d.didascalia) {
+        f.appendChild(mkHtml('figcaption', '', inline(d.didascalia)));
+      }
+      return f;
+    },
+    // Matematico: ritratto in un cerchio e testo, che arrivano da lati opposti.
+    matematico: function (d, n) {
+      var right = d.lato === 'destra';
+      var e = mk('div', 'fe nv-mat' + (right ? ' destra' : ''));
+      var foto = mk('div', 'nv-foto');
+      if (d.foto) {
+        foto.style.backgroundImage = 'url("' + d.foto + '")';
+        foto.style.backgroundSize = (d.zoom || 1) * 100 + '%';
+        foto.style.backgroundPosition = (d.fx == null ? 50 : d.fx) + '% ' + (d.fy == null ? 50 : d.fy) + '%';
+      }
+      makeBioButton(foto, d.bio);
+      var html = '<p><b>' + inline(d.nome) + '</b>' + (d.altro ? ' <span class="nv-grigio">' + inline(d.altro) + '</span>' : '') + '</p>';
+      if (d.date) {
+        html += '<p class="nv-grigio">(' + inline(d.date) + ')</p>';
+      }
+      if (d.testo) {
+        html += '<div class="nv-grigio">' + rich(d.testo) + '</div>';
+      }
+      var txt = mkHtml('div', 'nv-mtxt', html);
+      if (n) {
+        e.classList.add('ap');
+        stepIn(foto, n, right ? 5 : -5);
+        stepIn(txt, n, right ? -5 : 5);
+      }
+      e.appendChild(foto);
+      e.appendChild(txt);
+      return e;
+    }
+  };
+  // Pagina di un approfondimento: una «schermata» (blocco) dopo l'altra.
+  // Con preview = true tutto è già visibile (anteprima dell'editor).
+  function buildPage(data, preview) {
+    var page = mk('div', 'vpage');
+    (data.schermate || []).forEach(function (sch) {
+      var bk = mk('div', 'vblk flow');
+      var vs = mk('div', 'vs');
+      var n = 0;
+      (sch.elementi || []).forEach(function (d) {
+        var make = ELEMENTI[d.tipo];
+        if (!make) {
+          return;
+        }
+        var step = d.clic ? ++n : 0;
+        var e = make(d, step);
+        if (step && d.tipo !== 'matematico') {
+          e.classList.add('ap');
+          stepIn(e, step);
+        }
+        vs.appendChild(e);
+      });
+      bk.appendChild(vs);
+      page.appendChild(bk);
+      if (preview) {
+        bk.classList.add('open');
+        vs.querySelectorAll('.a').forEach(function (a) {
+          a.classList.add('in');
+        });
+      }
+    });
+    return page;
+  }
+  // Zona dell'indice (TOC) con il nome dato.
+  function zone(name) {
+    return TOC.filter(function (z) {
+      return z.name === name;
+    })[0];
+  }
+  // Pulsante in fondo a un approfondimento.
+  function endButton(href, txt, main) {
+    var a = link(href, txt);
+    a.className = 'vbtn' + (main ? ' pri' : '');
+    return a;
+  }
+  // Vista verticale completa di un approfondimento (sezione #vNUMERO).
+  function buildView(data) {
+    var z = zone(data.zona);
+    var tema = TEMI[data.tema] || TEMI.rosa;
+    var v = mk('section', 'vview nv');
+    v.id = 'v' + data.num;
+    v.setAttribute('aria-label', data.titolo);
+    v.setAttribute('inert', '');
+    v.style.background = tema.sfondo;
+    v.style.setProperty('--acc', tema.accento);
+    var page = buildPage(data, false);
+    var end = mk('div', 'vend');
+    end.appendChild(endButton('#s' + HOME, 'Torna alla mappa'));
+    end.appendChild(endButton('#s' + (z.lo + 1), 'Panoramica: ' + z.name));
+    page.appendChild(end);
+    v.appendChild(page);
+    return v;
+  }
+  // Paragrafo del riquadro nella panoramica: testo normale + parte evidenziata con la freccia.
+  function boxHtml(data) {
+    var r = data.riquadro || {};
+    var ev = r.evidenza || data.titolo;
+    return '<p class="pt18">' +
+      (r.testo ? '<span class="col-nero">' + inline(r.testo) + '</span> ' : '') +
+      (ev ? '<span class="grassetto col-viola"><span class="arw" aria-hidden="true"></span>' + inline(ev) + '</span>' : '') +
+      '</p>';
+  }
+  // Riquadro nella panoramica: se c'era una voce «in arrivo» con lo stesso titolo diventa un
+  // collegamento, altrimenti se ne aggiunge uno nuovo in fondo.
+  function addPanBox(z, data) {
+    var sec = document.getElementById('s' + (z.lo + 1));
+    var voce = data.voce || data.titolo;
+    var old = [].filter.call(sec.querySelectorAll('.pbx[data-soon]'), function (b) {
+      return norm(b.querySelector('.t').textContent) === norm(voce);
+    })[0];
+    var model = old || sec.querySelector('.pbx');
+    var a = document.createElement('a');
+    [].forEach.call(model.attributes, function (at) {
+      a.setAttribute(at.name, at.value);
+    });
+    a.removeAttribute('data-soon');
+    a.href = '#s' + data.num;
+    a.setAttribute('aria-label', data.titolo);
+    var t = model.querySelector('.t').cloneNode(false);
+    t.innerHTML = boxHtml(data);
+    a.appendChild(t);
+    if (old) {
+      old.replaceWith(a);
+    } else {
+      a.dataset.ord = 100 + data.num;
+      sec.insertBefore(a, sec.querySelector('.home'));
+    }
+  }
+  // Aggiunge al sito un approfondimento: vista, ordine delle slide, indice e panoramica.
+  function addApprofondimento(data) {
+    var z = zone(data.zona);
+    if (!z || !data.num || V[data.num]) {
+      return;
+    }
+    NUOVI[data.num] = data;
+    Object.keys(data.biografie || {}).forEach(function (k) {
+      BIO[k] = bioFromData(data.biografie[k]);
+    });
+    document.body.insertBefore(buildView(data), toc);
+    VIEWIDS.push(data.num);
+    initView(data.num);
+    // ordine delle slide: dopo l'ultima della stessa zona
+    var mine = order.filter(function (k) {
+      return (k >= z.lo && k <= z.hi) || (z.extra || []).indexOf(k) >= 0;
+    });
+    order.splice(order.indexOf(mine[mine.length - 1]) + 1, 0, data.num);
+    // indice: completa la voce «in arrivo» con lo stesso titolo, oppure ne aggiunge una
+    z.extra = (z.extra || []).concat(data.num);
+    var voce = data.voce || data.titolo;
+    var p = z.pages.filter(function (q) {
+      return !q[1] && norm(q[0]) === norm(voce);
+    })[0];
+    if (p) {
+      p[1] = p[2] = p[3] = data.num;
+    } else {
+      z.pages.push([data.titolo, data.num, data.num, data.num]);
+    }
+    addPanBox(z, data);
+  }
+  // Dopo il caricamento: pulsante «Sezione successiva», indice, misure e, se l'indirizzo
+  // puntava a un approfondimento nuovo, apertura di quello.
+  function afterLoad() {
+    Object.keys(NUOVI).forEach(function (k) {
+      var data = NUOVI[k];
+      var links = zone(data.zona).pages.filter(function (p) {
+        return p[1];
+      });
+      var i = links.map(function (p) {
+        return p[1];
+      }).indexOf(data.num);
+      var next = links[i + 1];
+      if (next) {
+        V[data.num].el.querySelector('.vend').appendChild(
+          endButton('#s' + next[1], 'Sezione successiva: ' + next[0] + ' ›', true));
+      }
+    });
+    buildToc();
+    markToc();
+    fit();
+    var m = /^#s(\d+)$/.exec(location.hash);
+    if (m && NUOVI[+m[1]]) {
+      route();
+    }
+  }
+  // Legge un file JSON del sito (senza usare copie vecchie salvate dal browser).
+  function fetchJson(url) {
+    return fetch(url + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) {
+        throw new Error(url);
+      }
+      return r.json();
+    });
+  }
+  // Carica gli approfondimenti pubblicati. Se il file non c'è (o la pagina è aperta dal
+  // computer, senza sito) non succede nulla.
+  function loadContenuti() {
+    fetchJson(CONTENUTI + 'elenco.json').then(function (list) {
+      var names = (list && list.approfondimenti) || [];
+      if (!names.length) {
+        return;
+      }
+      var files = Promise.all(names.map(function (nm) {
+        return fetchJson(CONTENUTI + nm + '.json').catch(function () {
+          return null;
+        });
+      }));
+      return Promise.all([loadKatex(), files]).then(function (r) {
+        r[1].filter(Boolean).sort(function (a, b) {
+          return a.num - b.num;
+        }).forEach(addApprofondimento);
+        afterLoad();
+      });
+    }).catch(function () {});
+  }
+  // Funzioni messe a disposizione dell'editor (editor.js).
+  window.GEO = {
+    TEMI: TEMI,
+    BIO: BIO,
+    CONTENUTI: CONTENUTI,
+    NUOVI: NUOVI,
+    loadKatex: loadKatex,
+    buildPage: buildPage,
+    bioFromData: bioFromData,
+    esc: esc,
+    // Zone con le voci ancora «in arrivo».
+    zone: function () {
+      return TOC.map(function (z) {
+        return {
+          nome: z.name,
+          inArrivo: z.pages.filter(function (p) {
+            return !p[1];
+          }).map(function (p) {
+            return p[0];
+          })
+        };
+      });
+    }
+  };
+  // Voce «Area personale» dell'indice: carica l'editor la prima volta che serve.
+  function message(txt) {
+    var d = mk('dialog');
+    d.innerHTML = '<p></p><form method="dialog"><button>Chiudi</button></form>';
+    d.firstChild.textContent = txt;
+    d.addEventListener('close', function () {
+      d.remove();
+    });
+    document.body.appendChild(d);
+    d.showModal();
+  }
+  function openEditor() {
+    if (window.EDITOR) {
+      window.EDITOR.apri();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'editor.js?v=' + Date.now();
+    s.onload = function () {
+      window.EDITOR.apri();
+    };
+    s.onerror = function () {
+      message('L’area personale funziona solo sul sito pubblicato, non aprendo il file dal computer.');
+    };
+    document.head.appendChild(s);
+  }
+  document.getElementById('areabtn').onclick = function () {
+    setToc(false);
+    openEditor();
+  };
   route();
+  loadContenuti();
   if (document.querySelector('mjx-container')) {
     window.mjDone();
   }
